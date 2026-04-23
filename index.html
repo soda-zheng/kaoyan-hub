@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>考研资料库</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f172a'/><text x='50' y='68' font-size='55' fill='white' text-anchor='middle' font-weight='800'>K</text></svg>">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-mark">K</div>
+      <span class="logo-text">考研资料库</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">分类</div>
+      <ul class="category-list" id="categoryList"></ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-add-category" id="addCategoryBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        新建分类
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title" id="pageTitle">全部资料</h1>
+        <span class="resource-count" id="resourceCount">0 个文件</span>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrapper">
+          <span class="search-icon-sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input type="text" id="searchInput" placeholder="搜索资料..." autocomplete="off">
+        </div>
+      </div>
+    </header>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+      <div class="action-bar-left">
+        <button class="btn btn-primary" id="uploadBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          上传文件
+        </button>
+        <button class="btn btn-secondary" id="linkBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+          添加链接
+        </button>
+      </div>
+      <div class="action-bar-right">
+        <button class="btn btn-ghost" id="exportBtn" title="导出数据">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          导出
+        </button>
+        <label class="btn btn-ghost" id="importLabel" title="导入数据">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17,6 12,1 7,6"/><line x1="12" y1="1" x2="12" y2="13"/></svg>
+          导入
+          <input type="file" id="importInput" accept=".json" hidden>
+        </label>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content-body">
+      <div class="grid-container" id="gridContainer"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <div class="empty-icon-wrap">
+          <div class="empty-illustration">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7.5L14.5 2z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+          </div>
+        </div>
+        <p class="empty-title">还没有资料</p>
+        <p class="empty-desc">上传你的第一个考研资料，和伙伴们一起共享学习资源</p>
+        <button class="btn btn-primary btn-lg empty-cta" onclick="document.getElementById('uploadBtn').click()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          上传第一个文件
+        </button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Upload Modal -->
+<div class="modal-overlay" id="uploadModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>上传文件</h3>
+      <button class="btn-close-modal" data-close="uploadModal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-zone-inner">
+          <div class="drop-zone-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <p class="drop-zone-text">拖拽文件到此处，或 <span class="drop-link" id="browseFiles">点击选择</span></p>
+          <p class="drop-zone-hint">支持 PDF、Word、PPT、TXT、ZIP 等，单文件最大 50MB</p>
+        </div>
+      </div>
+      <div class="file-preview-list" id="filePreviewList"></div>
+      <form class="upload-form" id="uploadForm" style="display:none;">
+        <div class="field-group">
+          <label class="field-label">标题</label>
+          <input type="text" class="field-input" id="uploadTitle" placeholder="给资料起个名字...">
+        </div>
+        <div class="field-row">
+          <div class="field-group flex-1">
+            <label class="field-label">分类</label>
+            <select class="field-select" id="uploadCategory"></select>
+          </div>
+          <div class="field-group flex-1">
+            <label class="field-label">上传者</label>
+            <input type="text" class="field-input" id="uploaderName" placeholder="你的名字">
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="uploadModal">取消</button>
+      <button class="btn btn-primary" id="confirmUpload" disabled>确认上传</button>
+    </div>
+  </div>
+</div>
+
+<!-- Link Modal -->
+<div class="modal-overlay" id="linkModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3>添加链接</h3>
+      <button class="btn-close-modal" data-close="linkModal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="linkForm">
+        <div class="field-group">
+          <label class="field-label">标题 <span class="required">*</span></label>
+          <input type="text" class="field-input" id="linkTitle" placeholder="如：英语历年真题网盘">
+        </div>
+        <div class="field-group">
+          <label class="field-label">链接地址 <span class="required">*</span></label>
+          <input type="url" class="field-input" id="linkUrl" placeholder="https://pan.baidu.com/s/xxx">
+        </div>
+        <div class="field-row">
+          <div class="field-group flex-1">
+            <label class="field-label">分类</label>
+            <select class="field-select" id="linkCategory"></select>
+          </div>
+          <div class="field-group flex-1">
+            <label class="field-label">上传者</label>
+            <input type="text" class="field-input" id="linkUploader" placeholder="你的名字">
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="linkModal">取消</button>
+      <button class="btn btn-primary" id="confirmLink">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Dialog -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal modal-sm modal-confirm">
+    <div class="confirm-body">
+      <div class="confirm-icon" id="confirmIcon">!</div>
+      <h3 id="confirmTitle">确认操作</h3>
+      <p id="confirmMsg">确定要执行此操作吗？</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="confirmCancel">取消</button>
+      <button class="btn btn-danger" id="confirmOk">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- Hidden File Input -->
+<input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.zip,.rar,.xlsx,.xls,.png,.jpg,.jpeg,.gif,.webp" hidden>
+
+<script src="js/utils.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
